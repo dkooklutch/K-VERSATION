@@ -130,6 +130,32 @@ test('the editorial refresh has clean professional titles and host-written descr
   }
 })
 
+test('the spring 2026 native import contains two distinct host-dated Conversations', async () => {
+  const records = JSON.parse(await read('data/conversations/spring-2026-native-import.json'))
+  assert.equal(records.length, 2)
+  assert.deepEqual(
+    records.map(record => [record.slug, record.original_publication_date]),
+    [
+      ['heejung-and-ali', '2026-04-04'],
+      ['seungheon-choi', '2026-03-07'],
+    ],
+  )
+  assert.equal(new Set(records.map(record => record.source_sha256)).size, 2)
+  for (const record of records) {
+    assert.equal(record.date_precision, 'host_approximated')
+    assert.match(record.date_basis, /^Early (April|March) 2026/)
+    assert.match(record.playlist_path, new RegExp(`^video/conversations/${record.slug}/native-v1/master\\.m3u8$`))
+    assert.match(record.poster_path, new RegExp(`^image/conversations/${record.slug}/native-v1/poster\\.jpg$`))
+    assert.doesNotMatch(JSON.stringify(record), /youtube|youtu\.be/i)
+    assert.doesNotMatch(record.title, /K-?VERSATION|[\u3131-\uD79D]/i)
+    assert.doesNotMatch(`${record.title} ${record.editorial_description}`, /[—;]/)
+    assert.ok(record.editorial_description.startsWith('I had the opportunity to interview '))
+    assert.ok(record.editorial_description.endsWith('I hope you enjoy.'))
+    assert.ok((record.editorial_description.match(/[.!?](?:\s|$)/g) || []).length >= 3)
+    assert.equal(record.comments.length, 3)
+  }
+})
+
 test('public and host reaction interfaces expose individual persisted counts', async () => {
   const [interactions, reactions, host, hostPage] = await Promise.all([
     read('components/Interactions.tsx'),
