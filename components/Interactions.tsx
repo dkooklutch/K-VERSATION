@@ -28,6 +28,7 @@ export default function Interactions({
   const [active, setActive] = useState<string[]>([])
   const [counts, setCounts] = useState<Counts>(emptyCounts)
   const [status, setStatus] = useState('')
+  const [submittingComment, setSubmittingComment] = useState(false)
   const [comments, setComments] = useState<Array<{ id: string; anonymous_name: string; body: string; created_at: string }>>([])
   const showControls = part === 'all' || part === 'controls'
   const showComments = part === 'all' || part === 'comments'
@@ -71,21 +72,40 @@ export default function Interactions({
 
   async function comment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (submittingComment) return
+
+    // React clears event.currentTarget after the synchronous part of the
+    // handler. Keep the form itself so it is still available after fetch.
+    const form = event.currentTarget
+    const body = new FormData(form).get('body')
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 15_000)
+
+    setSubmittingComment(true)
     setStatus('Sending…')
-    const body = new FormData(event.currentTarget).get('body')
-    const response = await fetch('/api/comments', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contentId, contentType, body }),
-    })
-    const data = await response.json().catch(() => ({}))
-    if (response.ok) {
-      setComments(current => [...current, data])
-      event.currentTarget.reset()
-      setStatus('Comment published.')
-      dispatchEvent(new CustomEvent('kv:stats-changed'))
-    } else {
-      setStatus(data.error || 'Comment could not be published.')
+    try {
+      const response = await fetch('/api/comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contentId, contentType, body }),
+        signal: controller.signal,
+      })
+      const data = await response.json().catch(() => ({}))
+      if (response.ok) {
+        setComments(current => [...current, data])
+        form.reset()
+        setStatus('Comment published.')
+        dispatchEvent(new CustomEvent('kv:stats-changed'))
+      } else {
+        setStatus(data.error || 'Comment could not be published.')
+      }
+    } catch (error) {
+      setStatus(error instanceof DOMException && error.name === 'AbortError'
+        ? 'The request timed out. Please try again.'
+        : 'Comment could not be published. Please try again.')
+    } finally {
+      window.clearTimeout(timeout)
+      setSubmittingComment(false)
     }
   }
 
@@ -117,7 +137,7 @@ export default function Interactions({
       <form onSubmit={comment}>
         <label className="sr-only" htmlFor="comment-body">Comment</label>
         <textarea id="comment-body" name="body" required maxLength={1800} placeholder="Add to the conversation" />
-        <button>Publish comment</button>
+        <button disabled={submittingComment}>{submittingComment ? 'Publishing…' : 'Publish comment'}</button>
         <p className="form-status" role="status">{status}</p>
       </form>
     </section>}
