@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "todd-park",
+    "title": "Building for the Public Good",
+    "source_title": "Todd Park Interview",
+    "guest_name": "Todd Park",
+    "guest_title": "Co-founder and Executive Chairman of Devoted Health and former U.S. Chief Technology Officer",
+    "interviewer_name": "Daniel Koo",
+    "host_name": "Daniel Koo",
+    "subtitle": "Healthcare, public service, Korean American identity, and missions worth pursuing",
+    "short_description": "Todd Park reflects on public-interest innovation, rebuilding healthcare, practical AI, Korean American identity, and a life guided by meaningful missions.",
+    "editorial_description": "I had the opportunity to interview Todd Park, co-founder and Executive Chairman of Devoted Health and former Chief Technology Officer of the United States. We discuss what public service and entrepreneurship have taught him about building for impact, why American healthcare needs whole-person and prevention-oriented care, and what responsible AI requires beyond the hype. Todd also reflects on his Korean American upbringing, the example set by his immigrant parents, and his advice to young people seeking meaningful work. I hope you enjoy.",
+    "seo_description": "Daniel Koo speaks with Todd Park about public-interest innovation, healthcare, responsible AI, Korean American identity, and mission-driven work.",
+    "category": "Society",
+    "topic": "Public-interest innovation and healthcare",
+    "duration_seconds": 971,
+    "video_width": 1280,
+    "video_height": 720,
+    "original_publication_date": "2026-07-26",
+    "date_precision": "exact",
+    "date_basis": "Exact date supplied by the host and confirmed by the source recording metadata",
+    "source_file": "Todd.mp4",
+    "source_path": "/Users/dankoo/Desktop/Todd.mp4",
+    "source_bytes": 64442744,
+    "source_sha256": "fa725ebf525741baaf8a0843c7973b37987bcb01a549ea4ee0e69d429c2e7052",
+    "playlist_path": "video/conversations/todd-park/native-v1/master.m3u8",
+    "poster_path": "image/conversations/todd-park/native-v1/poster.jpg"
+  }
+]

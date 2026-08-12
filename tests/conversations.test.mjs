@@ -156,6 +156,25 @@ test('the spring 2026 native import contains two distinct host-dated Conversatio
   }
 })
 
+test('the Todd Park native import uses the supplied exact date and hosted media', async () => {
+  const records = JSON.parse(await read('data/conversations/todd-park-native-import.json'))
+  assert.equal(records.length, 1)
+  const [record] = records
+  assert.equal(record.slug, 'todd-park')
+  assert.equal(record.guest_name, 'Todd Park')
+  assert.equal(record.original_publication_date, '2026-07-26')
+  assert.equal(record.date_precision, 'exact')
+  assert.equal(record.source_sha256, 'fa725ebf525741baaf8a0843c7973b37987bcb01a549ea4ee0e69d429c2e7052')
+  assert.equal(record.duration_seconds, 971)
+  assert.match(record.playlist_path, /^video\/conversations\/todd-park\/native-v1\/master\.m3u8$/)
+  assert.match(record.poster_path, /^image\/conversations\/todd-park\/native-v1\/poster\.jpg$/)
+  assert.doesNotMatch(JSON.stringify(record), /youtube|youtu\.be/i)
+  assert.doesNotMatch(record.title, /K-?VERSATION|[\u3131-\uD79D]/i)
+  assert.doesNotMatch(`${record.title} ${record.editorial_description}`, /[—;]/)
+  assert.ok(record.editorial_description.startsWith('I had the opportunity to interview Todd Park'))
+  assert.ok(record.editorial_description.endsWith('I hope you enjoy.'))
+})
+
 test('public and host reaction interfaces expose individual persisted counts', async () => {
   const [interactions, reactions, host, hostPage] = await Promise.all([
     read('components/Interactions.tsx'),

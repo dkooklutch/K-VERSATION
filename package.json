@@ -19,6 +19,8 @@
     "editorial:apply": "node --env-file=.env.local scripts/apply-editorial-refresh.mjs",
     "spring-2026:upload": "node --env-file=.env.local scripts/upload-spring-2026-conversations.mjs",
     "spring-2026:import": "node --env-file=.env.local scripts/import-spring-2026-conversations.mjs",
+    "todd-park:upload": "node --env-file=.env.local scripts/upload-todd-park-conversation.mjs",
+    "todd-park:import": "node --env-file=.env.local scripts/import-todd-park-conversation.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
