@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { formatLongEditorialDate } from '@/lib/content'
 import type { Paper } from '@/lib/types'
 
 export default function PaperArticle({ paper, preview = false }: {
@@ -19,9 +18,6 @@ export default function PaperArticle({ paper, preview = false }: {
           </div>
           <dl className="paper-dates">
             <div><dt>Author</dt><dd>{paper.authorName}</dd></div>
-            {paper.originalDraftDate && <div><dt>Original draft</dt><dd>{formatLongEditorialDate(paper.originalDraftDate)}</dd></div>}
-            {paper.revisedAt && <div><dt>Latest revision</dt><dd>{formatLongEditorialDate(paper.revisedAt)}</dd></div>}
-            <div><dt>Published online</dt><dd>{formatLongEditorialDate(paper.publishedAt)}</dd></div>
           </dl>
         </div>
         <div className="paper-meta meta-row">
