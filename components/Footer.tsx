@@ -10,9 +10,9 @@ export default function Footer() {
     <div className="footer-wordmark"><PublicationLogo label={false}/></div>
     <div className="footer-grid">
       <div><small>Platform</small><p>{settings.footerNote}<br />Bay Area, California</p></div>
-      <div><small>Navigate</small><Link href="/conversations">Conversations</Link><Link href="/papers">Papers</Link><Link href="/about">About</Link><Link href="/questions">Questions</Link></div>
+      <div><small>Navigate</small><Link href="/conversations">Conversations</Link><Link href="/papers">Studio</Link><Link href="/about">About</Link><Link href="/questions">Questions</Link></div>
       <div><small>Contact</small><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>{settings.instagramUrl&&<a href={settings.instagramUrl} rel="noreferrer" target="_blank">Instagram</a>}<Link href="/privacy">Privacy</Link><Link href="/host/login">Host login</Link></div>
-      <div><small>Issue</small><p>Independent cultural publication<br />Conversations / Papers</p></div>
+      <div><small>Issue</small><p>Independent cultural publication<br />Conversations / Studio</p></div>
     </div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} K-VERSATION</span><a href="#main-content">Back to top ↑</a></div>
   </footer>

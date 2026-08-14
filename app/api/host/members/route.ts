@@ -12,13 +12,14 @@ export async function GET() {
   if (!hasDatabase()) return NextResponse.json({ error: 'Connect the production database first.' }, { status: 503, headers })
   const { data, error } = await createAdminClient()
     .from('subscribers')
-    .select('id,email,username,name,age_range,gender,country,consent_status,consented_at,joined_at,unsubscribed_at')
+    .select('id,email,username,name,age_range,gender,country,consent_status,consented_at,joined_at,unsubscribed_at,account_created_at,last_login_at')
     .order('joined_at', { ascending: false })
   if (error) return NextResponse.json({ error: 'Subscriber records could not be loaded.' }, { status: 500, headers })
   const members = data || []
   return NextResponse.json({
     members,
     active: members.filter(member => member.consent_status && !member.unsubscribed_at).length,
+    accounts: members.filter(member => member.account_created_at).length,
     total: members.length,
     refreshedAt: new Date().toISOString(),
   }, { headers })

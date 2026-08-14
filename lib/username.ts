@@ -6,6 +6,7 @@ const leetspeak: Record<string, string> = { '0': 'o', '1': 'i', '3': 'e', '4': '
 export function usernameResult(value: unknown) {
   const username = cleanText(value, 40)
   if (!username) return { username: null, error: null }
+  if (username.length < 2) return { username: null, error: 'Username must be at least 2 characters.' }
   const normalized = username
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')

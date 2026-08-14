@@ -14,11 +14,14 @@ type Member = {
   consented_at: string
   joined_at: string
   unsubscribed_at: string | null
+  account_created_at: string | null
+  last_login_at: string | null
 }
 
 export default function MemberManager() {
   const [members, setMembers] = useState<Member[]>([])
   const [active, setActive] = useState(0)
+  const [accounts, setAccounts] = useState(0)
   const [status, setStatus] = useState('Loading subscriber records…')
   const [refreshedAt, setRefreshedAt] = useState('')
 
@@ -31,6 +34,7 @@ export default function MemberManager() {
     }
     setMembers(data.members || [])
     setActive(Number(data.active || 0))
+    setAccounts(Number(data.accounts || 0))
     setRefreshedAt(data.refreshedAt || new Date().toISOString())
     setStatus('')
   }, [])
@@ -79,6 +83,7 @@ export default function MemberManager() {
     <header className="host-head"><div><small>Manage / Members</small><h1>Members</h1><p>Consent-aware subscriber records, refreshed automatically from Supabase.</p></div></header>
     <section className="host-stats member-stats">
       <div><strong>{active}</strong><span>Active subscribers</span></div>
+      <div><strong>{accounts}</strong><span>Member accounts</span></div>
       <div><strong>{members.length}</strong><span>All records</span></div>
     </section>
     <section className="host-panel member-panel">
@@ -90,7 +95,7 @@ export default function MemberManager() {
       {members.map(member => <div key={member.id}>
         <span><strong>{member.username || member.name || 'No username'}</strong><small>{member.email}</small></span>
         <span><small>{member.country || 'Country not provided'}</small><small>Joined {new Date(member.joined_at).toLocaleDateString()}</small></span>
-        <em className={member.unsubscribed_at ? 'is-inactive' : 'is-active'}>{member.unsubscribed_at ? 'Unsubscribed' : 'Active'}</em>
+        <em className={member.account_created_at ? 'is-active' : 'is-inactive'}>{member.account_created_at ? 'Account' : member.unsubscribed_at ? 'Unsubscribed' : 'Mailing list'}</em>
         {!member.unsubscribed_at && <button onClick={() => unsubscribe(member)}>Unsubscribe</button>}
       </div>)}
     </div>}

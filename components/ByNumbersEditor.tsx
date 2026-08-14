@@ -1,7 +1,7 @@
 'use client'
 import{useEffect,useState}from'react'
 import type{StatisticKey,StatisticsPayload}from'@/lib/statistics'
-const labels:Record<StatisticKey,string>={site_impressions:'Site impressions',content_views:'Total content views',reactions:'Total reactions',subscribers:'Total subscribers',conversations:'Published conversations',papers:'Published papers',comments:'Total comments',countries:'Countries reached'}
+const labels:Record<StatisticKey,string>={site_impressions:'Site impressions',content_views:'Total content views',reactions:'Total reactions',subscribers:'Total members',conversations:'Published conversations',papers:'Published Studio pieces',comments:'Total comments',countries:'Countries reached'}
 type Draft={adjustment:number;useOverride:boolean;manualOverride:number}
 const makeDrafts=(value:StatisticsPayload)=>Object.fromEntries((Object.keys(labels)as StatisticKey[]).map(key=>[key,{adjustment:value.adjustments[key],useOverride:value.overrides[key]!==null,manualOverride:value.overrides[key]??value.displayed[key]}]))as Record<StatisticKey,Draft>
 export default function ByNumbersEditor({initial}:{initial:StatisticsPayload}){

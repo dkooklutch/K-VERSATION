@@ -11,7 +11,7 @@ export const dynamic='force-dynamic';export const revalidate=0
 
 export default async function Home() {
   const [publishedConversations,publishedPapers,settings]=await Promise.all([getPublishedConversations(),getPublishedPapers(),getSiteSettings()])
-  const conversation = publishedConversations.filter(item=>item.homepageVisible!==false).sort((a,b)=>Number(b.featured)-Number(a.featured))[0]||conversations[0]
+  const conversation = publishedConversations.filter(item=>item.homepageVisible!==false).sort((a,b)=>+new Date(b.publishedAt)-+new Date(a.publishedAt))[0]||conversations[0]
   const homepagePapers = publishedPapers.filter(item=>item.homepageVisible!==false)
   const paper = (settings.paperFeatureMode==='newest' ? homepagePapers[0] : homepagePapers.find(item=>item.featured)) || homepagePapers[0] || papers[0]
   return <>
@@ -31,10 +31,10 @@ export default async function Home() {
     </section>
 
     <section className="section">
-      <header className="section-head"><div className="eyebrow">02 / Featured paper</div><h2 className="preserve-lines">{settings.paperHeading}</h2></header>
+      <header className="section-head"><div className="eyebrow">02 / From the Studio</div><h2 className="preserve-lines">{settings.paperHeading}</h2></header>
       <article className={`feature paper-feature ${paper.slug==='after-midnight-in-seoul'?'paper-feature-photo':''}`}>
         <Link href={`/papers/${paper.slug}`} className="feature-media"><Image src={paper.image} alt={paper.slug==='after-midnight-in-seoul'?'Workers heading home on a Seoul street after midnight':`Figure from ${paper.title}`} fill sizes="(max-width: 850px) 100vw, 40vw" />{paper.sample&&<span className="sample-tag">Sample content</span>}</Link>
-        <div className="feature-copy"><div className="meta-row"><span>{paper.category}</span><span>{formatEditorialDate(paper.archiveDate)}</span><span>{paper.readingTime}</span><span>{paper.views} views</span></div><h3>{paper.title}</h3><p>{paper.summary||paper.excerpt}</p><div className="feature-actions"><Link className="text-link" href={`/papers/${paper.slug}`}>Read paper <span>↗</span></Link><ShareControl compact title={paper.title} url={`/papers/${paper.slug}`}/></div></div>
+        <div className="feature-copy"><div className="meta-row"><span>{paper.category}</span><span>{formatEditorialDate(paper.archiveDate)}</span><span>{paper.readingTime}</span><span>{paper.views} views</span></div><h3>{paper.title}</h3><p>{paper.summary||paper.excerpt}</p><div className="feature-actions"><Link className="text-link" href={`/papers/${paper.slug}`}>Explore piece <span>↗</span></Link><ShareControl compact title={paper.title} url={`/papers/${paper.slug}`}/></div></div>
       </article>
     </section>
 
@@ -47,7 +47,7 @@ export default async function Home() {
 
     <section className="section join-band">
       <h2>Be part of the<br />conversation.</h2>
-      <div><p>New conversations, papers, and occasional milestones. Sent with restraint and only with your consent.</p><EmailSignup /></div>
+      <div><p>New conversations, Studio releases, and occasional milestones. Create a member account to take part under your own username.</p><EmailSignup /></div>
     </section>
   </>
 }

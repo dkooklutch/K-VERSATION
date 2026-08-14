@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react'
 import ShareControl from './ShareControl'
+import type { PublicMember } from './MemberAccessForms'
 
 const reactionTypes = [
   ['appreciate', 'M6 13h12M12 7v12'],
@@ -30,6 +31,7 @@ export default function Interactions({
   const [status, setStatus] = useState('')
   const [submittingComment, setSubmittingComment] = useState(false)
   const [comments, setComments] = useState<Array<{ id: string; anonymous_name: string; body: string; created_at: string }>>([])
+  const [member, setMember] = useState<PublicMember | null>(null)
   const showControls = part === 'all' || part === 'controls'
   const showComments = part === 'all' || part === 'comments'
 
@@ -54,6 +56,15 @@ export default function Interactions({
       .then(setComments)
       .catch(() => {})
   }, [contentId, showComments])
+
+  useEffect(() => {
+    if (!showComments) return
+    const load = () => fetch('/api/member/session', { cache: 'no-store' }).then(r => r.ok ? r.json() : { member: null }).then(data => setMember(data.member || null)).catch(() => {})
+    load()
+    const changed = (event: Event) => setMember((event as CustomEvent<PublicMember>).detail || null)
+    addEventListener('kv:member-changed', changed)
+    return () => removeEventListener('kv:member-changed', changed)
+  }, [showComments])
 
   async function react(type: ReactionType) {
     const visitorId = localStorage.getItem('kv-visitor') || crypto.randomUUID()
@@ -126,7 +137,7 @@ export default function Interactions({
           </button>)}
         </div>
       </div>}
-      <ShareControl label={contentType === 'conversation' ? 'Share conversation' : 'Share paper'} />
+      <ShareControl label={contentType === 'conversation' ? 'Share conversation' : 'Share Studio piece'} />
     </div>}
     {showComments && commentsEnabled && <section className="comment-form">
       <div className="eyebrow">Comments / {comments.length}</div>
@@ -135,8 +146,9 @@ export default function Interactions({
         <p>{comment.body}</p>
       </article>)}
       <form onSubmit={comment}>
+        {member && <p className="comment-identity">Commenting as <strong>@{member.username}</strong></p>}
         <label className="sr-only" htmlFor="comment-body">Comment</label>
-        <textarea id="comment-body" name="body" required maxLength={1800} placeholder="Add to the conversation" />
+        <textarea id="comment-body" name="body" required maxLength={1800} placeholder={member ? `Add to the conversation as @${member.username}` : 'Add to the conversation as a guest'} />
         <button disabled={submittingComment}>{submittingComment ? 'Publishing…' : 'Publish comment'}</button>
         <p className="form-status" role="status">{status}</p>
       </form>

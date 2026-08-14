@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import dynamic from'next/dynamic'
 import type { StatisticsPayload } from '@/lib/statistics'
 const StatisticsGlobe=dynamic(()=>import('./StatisticsGlobe'),{ssr:false,loading:()=> <div className="globe-shell globe-static" aria-hidden="true"><div className="globe-stage"><div className="globe-orb"><div className="globe-surface"/></div></div></div>})
-const labels=[['site_impressions','Site impressions'],['content_views','Content views'],['conversations','Conversations'],['papers','Papers'],['reactions','Reactions'],['comments','Comments'],['subscribers','Subscribers'],['countries','Countries reached']] as const
+const labels=[['site_impressions','Site impressions'],['content_views','Content views'],['conversations','Conversations'],['papers','Studio pieces'],['reactions','Reactions'],['comments','Comments'],['subscribers','Members'],['countries','Countries reached']] as const
 export default function LiveStatistics(){
  const [stats,setStats]=useState<StatisticsPayload|null>(null)
  const [near,setNear]=useState(false)

@@ -49,15 +49,15 @@ export default async function Content({
   return <>
     <header className="host-head">
       <div>
-        <small>Manage / {type === 'paper' ? 'Papers' : 'Conversations'}</small>
-        <h1>{type === 'paper' ? 'Papers' : 'Conversations'}</h1>
+        <small>Manage / {type === 'paper' ? 'Studio' : 'Conversations'}</small>
+        <h1>{type === 'paper' ? 'Studio' : 'Conversations'}</h1>
       </div>
       <Link className="button" href={`/host/dashboard/content?type=${type}&new=1`}>Create new</Link>
     </header>
     {error && <p className="host-alert">{error}</p>}
     {showEditor ? <>
       <Link className="host-back" href={`/host/dashboard/content?type=${type}`}>
-        ← Back to all {type === 'paper' ? 'papers' : 'conversations'}
+        ← Back to all {type === 'paper' ? 'Studio pieces' : 'conversations'}
       </Link>
       <HostContentForm kind={type} initial={selected} />
     </> : <section className="host-content-list">
@@ -73,7 +73,7 @@ export default async function Content({
           <b>Edit →</b>
         </Link>
       }) : <div className="host-empty">
-        <h2>No {type === 'paper' ? 'papers' : 'conversations'} yet</h2>
+        <h2>No {type === 'paper' ? 'Studio pieces' : 'conversations'} yet</h2>
         <p>Create the first one with the guided editor. You will never need to enter a database ID.</p>
       </div>}
     </section>}

@@ -16,10 +16,10 @@ const frames=[
  {src:'/history/04-seoul-present.jpg',year:'Now',caption:'Seoul · a living archive'}
 ]
 
-export default function OpeningSequence(){
+export default function OpeningSequence({onComplete}:{onComplete?:()=>void}){
  const[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false),[progress,setProgress]=useState(1),[entering,setEntering]=useState(false),screenRef=useRef<HTMLDivElement>(null),{elementRef,handlers}=useSculptureRotation({autoDegreesPerSecond:360/OPENING_TIMING.rotationSeconds,reducedMotion:reduced})
- const finish=useCallback(()=>{if(entering)return;setEntering(true);setProgress(100);try{sessionStorage.setItem('kv-intro-seen','1')}catch{}window.setTimeout(()=>setVisible(false),reduced?250:OPENING_TIMING.exitMs)},[entering,reduced])
- useEffect(()=>{let isReduced=false;try{isReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(sessionStorage.getItem('kv-intro-seen'))return}catch{isReduced=true}const frame=requestAnimationFrame(()=>{setReduced(isReduced);setVisible(true)});return()=>cancelAnimationFrame(frame)},[])
+ const finish=useCallback(()=>{if(entering)return;setEntering(true);setProgress(100);try{sessionStorage.setItem('kv-intro-seen','1')}catch{}window.setTimeout(()=>{setVisible(false);onComplete?.()},reduced?250:OPENING_TIMING.exitMs)},[entering,reduced,onComplete])
+ useEffect(()=>{let isReduced=false;try{isReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(sessionStorage.getItem('kv-intro-seen')){onComplete?.();return}}catch{isReduced=true}const frame=requestAnimationFrame(()=>{setReduced(isReduced);setVisible(true)});return()=>cancelAnimationFrame(frame)},[onComplete])
  useEffect(()=>{if(!visible||entering)return;const duration=reduced?OPENING_TIMING.reducedDurationMs:OPENING_TIMING.durationMs,start=performance.now();let frame=0;const tick=(now:number)=>{const next=Math.min(100,Math.max(1,Math.round((now-start)/duration*100)));setProgress(next);if(next>=100){finish();return}frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[visible,reduced,entering,finish])
  useEffect(()=>{if(!visible)return;const frame=requestAnimationFrame(()=>screenRef.current?.focus());return()=>cancelAnimationFrame(frame)},[visible])
  if(!visible)return null

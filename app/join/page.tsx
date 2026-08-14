@@ -1,1 +1,8 @@
-import type{Metadata}from'next';import JoinForm from '@/components/JoinForm';export const metadata:Metadata={title:'Join',description:'Join K-VERSATION for new conversations, papers, and occasional editorial updates.'};export default function Join(){return <section className="form-page"><div><div className="eyebrow">Membership / Consent first</div><h1>STAY IN<br/>THE LOOP.</h1><p>Receive new conversation and paper announcements, important milestones, and occasional editorial updates. No noise. No automatic enrollment. Unsubscribe whenever you choose.</p></div><JoinForm/></section>}
+import type { Metadata } from 'next'
+import JoinForm from '@/components/JoinForm'
+
+export const metadata: Metadata = { title: 'Join', description: 'Create a K-VERSATION member account or log in.' }
+
+export default function Join() {
+  return <section className="form-page"><div><div className="eyebrow">Membership / Your identity</div><h1>TAKE YOUR<br />PLACE.</h1><p>Create an account to comment with your username and receive new conversations, Studio releases, milestones, and occasional editorial updates.</p></div><JoinForm /></section>
+}

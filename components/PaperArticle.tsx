@@ -10,7 +10,7 @@ export default function PaperArticle({ paper, preview = false }: {
     {preview && <div className="paper-preview-notice">Host preview · This view does not add a public view.</div>}
     <article className="paper-article">
       <header className="paper-hero">
-        <div className="eyebrow">Paper / {paper.category}</div>
+        <div className="eyebrow">Studio / {paper.category}</div>
         <div className="paper-hero-main">
           <div>
             <h1>{paper.title}</h1>
@@ -57,11 +57,11 @@ export default function PaperArticle({ paper, preview = false }: {
       {(paper.collectionPdfUrl || paper.pdfUrl) && <footer className="paper-source-links">
         <div>
           <small>Source documents</small>
-          <p>The native article above is the primary reading experience.</p>
+          <p>The Studio presentation above is the primary experience.</p>
         </div>
         <div>
-          {paper.pdfUrl && <a href={paper.pdfUrl} target="_blank" rel="noreferrer">Open individual PDF ↗</a>}
-          {paper.collectionPdfUrl && <a href={paper.collectionPdfUrl} target="_blank" rel="noreferrer">Open current 23-paper collection ↗</a>}
+          {paper.pdfUrl && <a href={paper.pdfUrl} target="_blank" rel="noreferrer">Open source PDF ↗</a>}
+          {paper.collectionPdfUrl && <a href={paper.collectionPdfUrl} target="_blank" rel="noreferrer">Open written collection ↗</a>}
         </div>
       </footer>}
     </article>
